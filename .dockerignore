@@ -1,0 +1,63 @@
+# =============================================
+# .dockerignore — EasyDispatch
+# =============================================
+
+# ⚠️ CRITICAL: Never include local secrets!
+dev.env
+.env
+*.env
+
+# Git
+.git/
+.gitignore
+.github/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Local compose files (not needed in container)
+kafka-redis-postgres-compose.yml
+docker-compose*.yml
+
+# Node / frontend build
+node_modules/
+npm-debug.log
+src/dispatch/static/dist/
+
+# Test files
+tests/
+*.test.js
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs and temp files
+*.log
+*.csv
+dispatch_log_file.csv
+c.csv
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docs
+docs/
+# README*

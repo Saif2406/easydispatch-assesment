@@ -44,7 +44,7 @@ def install_plugins():
                 e,
             )
         except Exception as ex:
-            logger.error(f"Failed to load plugin {ep.name}:{traceback.format_exc()}", ex)
+            logger.error(f"Failed to load plugin {ep.name}:{traceback.format_exc()}")
         else:
             if not plugin.enabled:
                 continue

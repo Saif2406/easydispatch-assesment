@@ -65,3 +65,17 @@ We have tested it on Ubuntu 20.04 and MacOS, Python 3.7 / 3.8 / 3.9
 The frontend and server technology stack (vue + python) were adapted from [Netflix Dispatch](https://github.com/Netflix/dispatch). Data structures are not compatible.
 
 
+ $env:PYTHONPATH = "src" 
+ 
+ docker run -d --rm --name easydispatch-app `
+  -p 8000:8000 `
+  -e DATABASE_HOSTNAME="host.docker.internal" `
+  -e DATABASE_CREDENTIALS="dispatch:dispatch" `
+  -e DATABASE_NAME="easydb" `
+  -e REDIS_HOST="host.docker.internal" `
+  -e KAFKA_BOOTSTRAP_SERVERS="host.docker.internal:9092" `
+  -e SECRET_KEY="a2cb51e5609c4e83ecf9adeffa8b95d4ca0902b9e60bc2bd3e83b4d535b45aa9" `
+  -e DISPATCH_JWT_SECRET="0fb9015dd6e6fe43325767e4248939a01f6ddb631c0280543117d830c2ee1f15" `
+  -e DISPATCH_AUTHENTICATION_PROVIDER_SLUG="dispatch-auth-provider-basic" `
+  -e LOG_LEVEL="INFO" `
+  easydispatch:local

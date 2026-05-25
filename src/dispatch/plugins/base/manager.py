@@ -127,3 +127,5 @@ class PluginManager(InstanceManager):
     def unregister(self, cls):
         self.remove(f"{cls.__module__}.{cls.__name__}")
         return cls
+
+    

@@ -338,8 +338,9 @@ VERSION = "0.1.0.dev0"
 IS_LIGHT_BUILD = os.environ.get("DISPATCH_LIGHT_BUILD") == "1"
 
 
+# ✅ Fixed
 def get_requirements(env):
-    with open("requirements-{}.txt".format(env)) as fp:
+    with open("requirements-{}.txt".format(env), encoding="utf-8") as fp:
         return [x.strip() for x in fp.read().split("\n") if not x.startswith("#")]
 
 
@@ -403,7 +404,8 @@ setup(
     entry_points={
         "console_scripts": ["dispatch = dispatch.cli:entrypoint"],
         "dispatch.plugins": [
-            "kandbox_rllib_env_proxy = dispatch.plugins.kandbox_planner.env.rllib_env_job2slot:KPlannerJob2SlotEnvProxy",
+            "dispatch-auth-provider-basic = dispatch.plugins.dispatch_core.plugin:BasicAuthProviderPlugin",
+            "kandbox_rllib_env_proxy = dispatch.plugins.kandbox_planner.env.job2slot_dispatch_env:Job2SlotDispatchEnvProxy",
             "kandbox_heuristic_realtime_agent = dispatch.plugins.kandbox_planner.agent.kandbox_heuristic_realtime_agent:KandboxHeuristicRealtimeAgentPlugin",
             "kandbox_rule_working_hour = dispatch.plugins.kandbox_planner.rule.working_hour:KandboxRulePluginWithinWorkingHour",
             "kandbox_rule_travel_time = dispatch.plugins.kandbox_planner.rule.travel_time:KandboxRulePluginSufficientTravelTime",
